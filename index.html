@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ẩm Thực Văn Hóa Việt Nam | Nhóm Ba Đôi Thông - 12B7</title>
+  <style>
+    :root {
+      --red-primary: #b71c1c;
+      --red-dark: #7f0000;
+      --red-light: #fff5f5;
+      --gold-primary: #f59e0b;
+      --gold-light: #fef3c7;
+      --cream-bg: #fffdf9;
+      --text-dark: #271814;
+      --text-muted: #5c4b45;
+      --white: #ffffff;
+      --shadow: 0 8px 24px rgba(127, 0, 0, 0.12);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--cream-bg);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* THANH ĐIỀU HƯỚNG */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(90deg, var(--red-dark), var(--red-primary));
+      border-bottom: 3px solid var(--gold-primary);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    .brand img {
+      width: 54px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid var(--gold-primary);
+      background: #fff8eb;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      letter-spacing: 0.4px;
+      color: var(--gold-light);
+      text-transform: uppercase;
+    }
+
+    .brand-text span {
+      font-size: 0.8rem;
+      color: #ffe4e6;
+      display: block;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 7px 12px;
+      border-radius: 999px;
+      transition: all 0.25s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      background-color: var(--gold-primary);
+      color: var(--red-dark);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(254, 243, 199, 0.5);
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+
+    .search-box input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--white);
+      font-size: 0.88rem;
+      width: 155px;
+    }
+
+    .search-box input::placeholder {
+      color: #fde68a;
+    }
+
+    /* TRANG 1: HERO BANNER & VIDEO ĐẦU TRANG */
+    .hero {
+      position: relative;
+      background:
+        linear-gradient(135deg, rgba(127, 0, 0, 0.86), rgba(183, 28, 28, 0.78) 55%, rgba(217, 119, 6, 0.82)),
+        url("17318.jpg") center/cover no-repeat;
+      color: var(--white);
+      padding: 48px 18px 56px;
+      border-bottom: 4px solid var(--gold-primary);
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(254, 243, 199, 0.18);
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-light);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero h2 {
+      font-size: 2.15rem;
+      line-height: 1.25;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero .slogan {
+      font-size: 1.08rem;
+      font-style: italic;
+      color: #fef08a;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .hero p.intro {
+      font-size: 0.97rem;
+      color: #fff7ed;
+      margin-bottom: 22px;
+      text-align: justify;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: var(--red-dark);
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border: 1.5px solid var(--gold-light);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: rgba(69, 10, 10, 0.65);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: var(--radius);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 1.25rem;
+      color: #fbbf24;
+    }
+
+    .stat-item span {
+      font-size: 0.82rem;
+      color: #ffedd5;
+    }
+
+    /* KHUNG VIDEO ĐẦU TRANG */
+    .video-card {
+      background: rgba(45, 6, 6, 0.85);
+      border: 2px solid var(--gold-primary);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .video-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .video-header h3 {
+      font-size: 1.05rem;
+      color: var(--gold-light);
+    }
+
+    .video-tag {
+      font-size: 0.75rem;
+      background: var(--red-primary);
+      color: var(--gold-light);
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-primary);
+    }
+
+    .video-card video {
+      width: 100%;
+      border-radius: 10px;
+      display: block;
+      background: #000;
+      max-height: 310px;
+    }
+
+    .video-credit {
+      margin-top: 9px;
+      font-size: 0.82rem;
+      color: #fde68a;
+      text-align: right;
+      font-style: italic;
+    }
+
+    /* KHUNG NỘI DUNG CHUNG */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 36px 18px 60px;
+    }
+
+    section {
+      margin-bottom: 52px;
+      scroll-margin-top: 84px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .section-header .sub-tag {
+      display: inline-block;
+      background: var(--gold-light);
+      color: var(--red-dark);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      border: 1px solid #f59e0b;
+    }
+
+    .section-header h2 {
+      font-size: 1.75rem;
+      color: var(--red-primary);
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      max-width: 820px;
+      margin: 0 auto;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* 3 THẺ KHÁM PHÁ 3 MIỀN Ở TRANG CHỦ */
+    .region-overview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .overview-card {
+      background: var(--white);
+      border-top: 5px solid var(--red-primary);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease;
+    }
+
+    .overview-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .overview-card h3 {
+      color: var(--red-dark);
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .overview-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .overview-card a {
+      align-self: flex-start;
+      color: var(--red-primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    /* LƯỚI 2 CỘT SONG SONG CHO TỪNG MÓN ĂN */
+    .dishes-grid-2col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .dish-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid #fed7aa;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .dish-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(183, 28, 28, 0.18);
+    }
+
+    .dish-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+      background: #fee2e2;
+      cursor: pointer;
+    }
+
+    .dish-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .dish-card:hover .dish-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .dish-region-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(127, 0, 0, 0.88);
+      color: var(--gold-light);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-primary);
+    }
+
+    .dish-body {
+      padding: 15px 18px 18px;
+    }
+
+    .dish-body h3 {
+      color: var(--red-primary);
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .dish-body p {
+      font-size: 0.91rem;
+      color: var(--text-dark);
+      line-height: 1.52;
+    }
+
+    .img-source {
+      display: block;
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed #fed7aa;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* TRANG 5: CHẤT RIÊNG CỦA TỪNG MÓN */
+    .essence-box {
+      background: linear-gradient(180deg, #fff8eb, #ffffff);
+      border: 1.5px solid #fcd34d;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .essence-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin: 18px 0;
+    }
+
+    .essence-item {
+      background: var(--white);
+      border-left: 4px solid var(--red-primary);
+      padding: 14px 16px;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .essence-item h4 {
+      color: var(--red-dark);
+      margin-bottom: 5px;
+      font-size: 1rem;
+    }
+
+    .essence-item p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .spice-secret {
+      background: var(--red-light);
+      border: 1px dashed var(--red-primary);
+      border-radius: 10px;
+      padding: 15px 18px;
+      font-size: 0.93rem;
+    }
+
+    /* TRANG 6: LA BÀN QUÁN NGON BA MIỀN */
+    .places-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .place-col {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 18px;
+      border-top: 4px solid var(--gold-primary);
+      box-shadow: var(--shadow);
+    }
+
+    .place-col h3 {
+      color: var(--red-primary);
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #fde68a;
+    }
+
+    .place-card {
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed #e5e7eb;
+    }
+
+    .place-card:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .place-card strong {
+      color: var(--red-dark);
+      display: block;
+      font-size: 0.96rem;
+    }
+
+    .place-addr {
+      display: inline-block;
+      font-size: 0.82rem;
+      color: #b45309;
+      font-weight: 600;
+      margin: 3px 0;
+    }
+
+    .place-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* TRANG 7: BẾP NHỎ BA MIỀN (CÔNG THỨC) */
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .recipe-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid #fed7aa;
+      box-shadow: var(--shadow);
+    }
+
+    .recipe-card h3 {
+      color: var(--red-primary);
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .recipe-card .ingredients {
+      background: #fffbeb;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      border-left: 3px solid var(--gold-primary);
+    }
+
+    .recipe-card ol {
+      padding-left: 20px;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+    }
+
+    .recipe-card li {
+      margin-bottom: 6px;
+    }
+
+    /* TRANG 8: THƯ VIỆN & GÓC ĐÓNG GÓP Ý KIẾN */
+    .gallery-feedback-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .gallery-box,
+    .feedback-box {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid #fecaca;
+    }
+
+    .gallery-box h3,
+    .feedback-box h3 {
+      color: var(--red-primary);
+      margin-bottom: 12px;
+      font-size: 1.2rem;
+    }
+
+    .gallery-thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .gallery-thumbs img {
+      width: 100%;
+      height: 82px;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    .gallery-thumbs img:hover {
+      border-color: var(--red-primary);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+      color: var(--red-dark);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--red-primary);
+      box-shadow: 0 0 0 3px rgba(183, 28, 28, 0.12);
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(90deg, var(--red-dark), var(--red-primary));
+      color: var(--gold-light);
+      border: none;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-submit:hover {
+      opacity: 0.92;
+    }
+
+    .comment-list {
+      margin-top: 16px;
+      max-height: 210px;
+      overflow-y: auto;
+      border-top: 1px solid #fee2e2;
+      padding-top: 10px;
+    }
+
+    .comment-item {
+      background: #fff8f8;
+      border-left: 3px solid var(--gold-primary);
+      padding: 9px 12px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+    }
+
+    .comment-item strong {
+      color: var(--red-dark);
+    }
+
+    /* TRANG CUỐI: THÔNG TIN NHÓM BA ĐÔI THÔNG – LỚP 12B7 – TRƯỜNG TRẦN HƯNG ĐẠO */
+    footer {
+      background: linear-gradient(135deg, var(--red-dark), #450a0a);
+      color: var(--white);
+      border-top: 4px solid var(--gold-primary);
+      padding: 38px 18px 26px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .team-badge {
+      display: inline-block;
+      background: var(--gold-primary);
+      color: var(--red-dark);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .footer-inner h2 {
+      color: var(--gold-light);
+      font-size: 1.55rem;
+      margin-bottom: 8px;
+    }
+
+    .footer-inner p {
+      color: #ffedd5;
+      font-size: 0.93rem;
+      margin-bottom: 6px;
+    }
+
+    .footer-sources {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 0.85rem;
+      color: #fde68a;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 22px auto 0;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      text-align: center;
+      font-size: 0.84rem;
+      color: #fca5a5;
+    }
+
+    /* NÚT QUAY VỀ ĐẦU TRANG */
+    #backToTop {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--red-primary);
+      color: var(--gold-light);
+      border: 2px solid var(--gold-primary);
+      font-size: 1.25rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    /* MODAL PHÓNG TO ẢNH */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox img {
+      max-width: 92%;
+      max-height: 82vh;
+      border-radius: 12px;
+      border: 3px solid var(--gold-primary);
+    }
+
+    .lightbox-caption {
+      color: var(--gold-light);
+      text-align: center;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    /* RESPONSIVE CHO ĐIỆN THOẠI */
+    @media (max-width: 860px) {
+      .hero-inner,
+      .region-overview-grid,
+      .dishes-grid-2col,
+      .essence-grid,
+      .places-grid,
+      .recipe-grid,
+      .gallery-feedback-grid,
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h2 {
+        font-size: 1.65rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- THANH ĐIỀU HƯỚNG -->
+  <header>
+    <div class="nav-container">
+      <a href="#trang-chu" class="brand">
+        <img src="17581.jpg" alt="Logo Ẩm thực Việt Nam - Nhóm Ba Đôi Thông" />
+        <div class="brand-text">
+          <h1>Ẩm Thực Việt Nam</h1>
+          <span>Tinh hoa ẩm thực Việt • Ba Đôi Thông</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul>
+          <li><a href="#trang-chu" class="active">Trang chủ</a></li>
+          <li><a href="#mien-bac">Miền Bắc</a></li>
+          <li><a href="#mien-trung">Miền Trung</a></li>
+          <li><a href="#mien-nam">Miền Nam</a></li>
+          <li><a href="#chat-rieng">Chất riêng</a></li>
+          <li><a href="#quan-ngon">Quán ngon</a></li>
+          <li><a href="#cong-thuc">Bếp nhỏ</a></li>
+          <li><a href="#dong-gop">Đóng góp</a></li>
+          <li><a href="#nhom-thuc-hien">Nhóm</a></li>
+        </ul>
+      </nav>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Tìm món ăn, địa danh..." onkeyup="filterContent()" />
+      </div>
+    </div>
+  </header>
+
+  <!-- TRANG 1: TRANG CHỦ – TINH HOA ẨM THỰC VIỆT + VIDEO ĐẦU TRANG -->
+  <section id="trang-chu" class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-badge">Dự án Tin học 12 • Nhóm Ba Đôi Thông (12B7)</span>
+        <h2>Tinh Hoa Ẩm Thực Việt</h2>
+        <p class="slogan">“Vị Quê Trong Từng Nếp Nhà – Hành Trình Chạm Tới Linh Hồn Ẩm Thực Việt.”</p>
+        <p class="intro">
+          Ẩm thực Việt Nam không chỉ đơn thuần là những món ăn no lòng mà là cả một kho tàng di sản sống động.
+          Trải dài theo hình chữ S, mỗi vùng đất lại chắt chiu nắng gió, sản vật địa phương để tạo nên những hương vị độc bản.
+          Từ sự thanh tao, tinh tế của mâm cỗ đất Bắc, nét đậm đà, cay nồng của ẩm thực miền Trung, đến sự phóng khoáng, trù phú của vùng sông nước phương Nam – mỗi món ăn đều mang trong mình một câu chuyện về vùng đất và con người nơi đó.
+          Trang web này ra đời với sứ mệnh bảo tồn, tôn vinh và lan tỏa giá trị nguyên bản của ẩm thực Việt đến với cộng đồng yêu bếp trong nước và bạn bè quốc tế.
+        </p>
+
+        <div class="cta-group">
+          <a href="#mien-bac" class="btn-primary">Khám phá ngay</a>
+          <a href="#quan-ngon" class="btn-secondary">La bàn quán ngon</a>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat-item">
+            <strong>3 Vùng miền</strong>
+            <span>Bản sắc văn hóa</span>
+          </div>
+          <div class="stat-item">
+            <strong>54 Dân tộc</strong>
+            <span>Anh em hội tụ</span>
+          </div>
+          <div class="stat-item">
+            <strong>Hơn 3.000</strong>
+            <span>Món ăn truyền thống</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIDEO ĐẦU TRANG CHỦ ĐỀ BẢN SẮC HƯƠNG VỊ VIỆT -->
+      <div class="video-card">
+        <div class="video-header">
+          <h3>🎬 Bản Sắc Hương Vị Việt</h3>
+          <span class="video-tag">Video mở đầu</span>
+        </div>
+        <video controls preload="metadata" poster="17318.jpg">
+          <source src="video_1.mp4" type="video/mp4" />
+          Trình duyệt của bạn không hỗ trợ phát video trực tiếp.
+        </video>
+        <p class="video-credit">Nguồn video: Biên tập &amp; thực hiện bởi Nhóm Ba Đôi Thông – Lớp 12B7, Trường THPT Trần Hưng Đạo.</p>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- 3 THẺ ĐIỀU HƯỚNG KHÁM PHÁ 3 MIỀN -->
+    <section aria-label="Khám phá 3 miền">
+      <div class="section-header">
+        <span class="sub-tag">Hành trình dọc dải đất chữ S</span>
+        <h2>Khám Phá Ẩm Thực Ba Miền</h2>
+      </div>
+      <div class="region-overview-grid">
+        <div class="overview-card">
+          <div>
+            <h3>Miền Bắc – Thanh tao &amp; Chuẩn mực</h3>
+            <p>Nét đẹp tinh tế, giữ trọn vị ngọt nguyên bản của đất trời Kinh Kỳ qua cách kết hợp gia vị khéo léo.</p>
+          </div>
+          <a href="#mien-bac">Xem 4 đặc sản Miền Bắc →</a>
+        </div>
+        <div class="overview-card">
+          <div>
+            <h3>Miền Trung – Đậm đà &amp; Cầu kỳ</h3>
+            <p>Bản giao hưởng của vị cay nồng, sắc màu rực rỡ và nghệ thuật ẩm thực cung đình tinh xảo.</p>
+          </div>
+          <a href="#mien-trung">Xem 4 đặc sản Miền Trung →</a>
+        </div>
+        <div class="overview-card">
+          <div>
+            <h3>Miền Nam – Phóng khoáng &amp; Ngọt ngào</h3>
+            <p>Hương vị trù phú của vùng sông nước miệt vườn, béo ngậy nước cốt dừa và đa dạng rau đồng.</p>
+          </div>
+          <a href="#mien-nam">Xem 4 đặc sản Miền Nam →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANG 2: MÓN ĂN MIỀN BẮC (LƯỚI 2 HÌNH SONG SONG) -->
+    <section id="mien-bac">
+      <div class="section-header">
+        <span class="sub-tag">Trang 2 • Vùng Văn Hóa Bắc Bộ</span>
+        <h2>Món Ăn Miền Bắc – Nét Thanh Tao Đất Kinh Kỳ</h2>
+        <p>
+          Ẩm thực miền Bắc mang vẻ đẹp điềm đạm, chuẩn mực như chính cốt cách người Tràng An. Người Bắc ít dùng gia vị cay nồng hay quá ngọt mà chú trọng tôn vinh độ tươi ngon tự nhiên của nguyên liệu qua sự kết hợp gia vị khéo léo.
+        </p>
+      </div>
+
+      <div class="dishes-grid-2col">
+        <article class="dish-card searchable">
+          <div class="dish-img-wrap" onclick="openLightbox(this)">
+            <span class="dish-region-pill">Miền Bắc</span>
+            <img src="images/pho-bo-ha-noi.jpg" alt="Phở Bò Hà Nội" />
+          </div>
+          <div class="dish-body">
+            <h3>Phở Bò Hà Nội</h3>
+            <p>Tinh hoa hội tụ trong bát nước dùng trong vắt, ngọt thanh từ xương ống ninh suốt 12 tiếng cùng quế chi, thảo quả, hoa hồi nướng thơm. Sợi phở trắng mềm ôm lấy lát thịt bò tái hồng hào, điểm hành hoa xanh mướt.</p>
+            <small class="img-source">Nguồn ảnh: Tư liệu Nhóm Ba Đôi Thông (12B7) — tệp <code>images/pho-bo-ha-noi.jpg</code></small>
+          </div>
+        </article>
+
+        <article class="dish-card searchable">
+          <div class="dish-img-wrap" onclick="openLightbox(this)">
+            <span class="dish-region-pill">Miền Bắc</span>
+            <img src="images/bun-cha-ha-noi.jpg" alt="Bún Chả Hà Nội" />
+          </div>
+          <div class="dish-body">
+            <h3>Bún Chả Hà Nội (Hàng Mành)</h3>
+            <p>Bản hòa ca của khói than hoa và vị chua ngọt thanh dịu. Những miếng ba chỉ thái mỏng cùng chả băm tẩm ướp đậm đà nướng xém cạnh, thả vào bát nước mắm ấm nóng có đu đủ xanh giòn, ăn kèm bún rối và rau kinh giới.</p>
+            <small class="img-source">Nguồn ảnh: Tư liệu Nhóm Ba Đôi Thông (12B7) — tệp <code>images/bun-cha-ha-noi.jpg</code></small>
+          </div>
+        </article>
+
+        <article class="dish-card searchable">
+          <div class="dish-img-wrap" onclick="openLightbox(this)">
+            <span class="dish-region-pill">Miền Bắc</span>
+            <img src="images/cha-ca-la-vong.jpg" alt="Chả Cá Lã Vọng" />
+          </div>
+          <div class="dish-body">
+            <h3>Chả Cá Lã Vọng</h3>
+            <p>Đặc sản trứ danh đất Thăng Long với những miếng cá lăng tươi tẩm ướp nghệ, riềng, mẻ thơm lừng, đảo nóng trên chảo cùng thì là và hành hoa, thưởng thức kèm bún tươi, lạc rang và mắm tôm đánh bông.</p>
+            <small class="img-source">Nguồn ảnh: Tư liệu Nhóm Ba Đôi Thông (12B7) — tệp <code>images/cha-ca-la-vong.jpg</code></small>
+          </div>
+        </article>
+
+        <article class="dish-card searchable">
+          <div class="dish-img-wrap" onclick="openLightbox(this)">
+            <span class="dish-region-pill">Miền Bắc</span>
+            <img src="images/com-lang-vong.jpg" alt="Cốm Làng Vòng" />
+          </div>
+          <div class="dish-body">
+            <h3>Cốm Làng Vòng</h3>
+            <p>Thức quà gói trọn hương thu Hà Nội trong từng chiếc lá sen xanh mát. Những hạt lúa nếp cái hoa vàng non được rang và giã thủ công tỉ mỉ, mang sắc xanh ngọc bích, vị dẻo thơm hương sữa non thanh khiết.</p>
+            <small class="img-source">Nguồn ảnh: Tư liệu Nhóm Ba Đôi Thông (12B7) — tệp <code>images/com-lang-vong.jpg</code></small>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TRANG 4: MÓN ĂN MIỀN TRUNG (LƯỚI 2 HÌNH SONG SONG) -->
+    <section id="mien-trung">
+      <div class="section-header">
+        <span class="sub-tag">Trang 4 • Vùng Văn Hóa Trung Bộ</span>
+        <h2>Món Ăn Miền Trung – Bản Giao Hưởng Đậm Đà &amp; Cầu Kỳ</h2>
+        <p>
+          Sinh ra trên dải đất nắng gió khắc nghiệt, người miền Trung gửi gắm sự kiên cường và tinh tế vào từng món ăn. Ẩm thực nơi đây nổi bật với vị mặn mà, cay nồng đặc trưng, cách trình bày tỉ mỉ mang đậm dấu ấn hoàng cung xưa.
+        </p>
+      </div>
+
+      <div class="dishes-grid-2col">
+        <article class="dish-card searchable">
+          <div class="dish-img-wrap" onclick="openLightbox(this)">
+            <span class="dish-region-pill">Miền Trung</span>
+            <img src="images/bun-bo-hue.jpg" alt="Bún Bò Huế" />
+          </div>
+          <div class="dish-body">
+            <h3>Bún Bò Huế</h3>
+            <p>Nét quyến rũ khó cưỡng của ẩm thực Cố đô. Nước dùng đỏ cam bắt mắt dậy mùi thơm nồng của sả cây và mắm ruốc Huế đặc trưng, quyện cùng vị ngọt béo của giò heo hầm mềm, bắp bò thái lát, chả cua và chút ớt chưng cay xé lưỡi.</p>
+            <small class="img-source">Nguồn ảnh: Tư liệu Nhóm Ba Đôi Thông (12B7) — tệp <code>images/bun-bo-hue.jpg</code></small>
+          </div>
+        </article>
+
+        <article class="dish-card searchable">
+          <div class="dish-img-wrap" onclick="openLightbox(this)">
+            <span class="dish-region-pill">Miền Trung</span>
+            <img src="images/mi-quang.jpg" alt="Mì Quảng Xứ Quảng" />
+          </div>
+          <div class="dish-body">
+            <h3>Mì Quảng Xứ Quảng</h3>
+            <p>Khác với các món nước thông thường, mì Quảng chỉ chan xâm xắp thứ nước nhân đậm đặc nấu từ tôm sông, thịt ba chỉ, trứng cút và củ nén phi thơm, trộn đều sợi mì vàng nghệ với bánh tráng mè nướng giòn, đậu phộng rang và rau sống Trà Quế.</p>
+            <small class="img-source">Nguồn ảnh: Tư liệu Nhóm Ba Đôi Thông (12B7) — tệp <code>images/mi-quang.jpg</code></small>
+          </div>
+        </article>
+
+        <article class="dish-card searchable">
+          <div class="dish-img-wrap" onclick="openLightbox(this)">
+            <span class="dish-region-pill">Miền Trung</span>
+            <img src="images/cao-lau-hoi-an.jpg" alt="Cao Lầu Hội An" />
+          </div>
+          <div class="dish-body">
+            <h3>Cao Lầu (Hội An)</h3>
+            <p>Món ngon mang dấu ấn giao thoa văn hóa phố Hội với sợi mì vàng ươm dai giòn đặc trưng, xếp bên trên những lát thịt xá xíu đậm đà, tóp mỡ giòn rụm, rau sống thanh mát cùng chút nước sốt đậm vị.</p>
+            <small class="img-source">Nguồn ảnh: Tư liệu Nhóm Ba Đôi Thông (12B7) — tệp <code>images/cao-lau-hoi-an.jpg</code></small>
+          </div>
+        </article>
+
+        <article class="dish-card searchable">
+          <div class="dish-img-wrap" onclick="openLightbox(this)">
+            <span class="dish-region-pill">Miền Trung</span>
+            <img src="images/banh-beo-nam-loc.jpg" alt="Bộ Ba Bánh Bèo - Nậm - Lọc" />
+          </div>
+          <div class="dish-body">
+            <h3>Bộ Ba Bánh Bèo – Nậm – Lọc</h3>
+            <p>Biểu tượng cho sự khéo léo, tinh xảo của người phụ nữ Huế. Những chén bánh bèo trắng ngần phủ tôm chấy đỏ au, chiếc bánh nậm gói lá dong mềm mịn và bánh lọc bột năng trong veo lộ rõ con tôm rim đậm đà bên trong.</p>
+            <small class="img-source">Nguồn ảnh: Tư liệu Nhóm Ba Đôi Thông (12B7) — tệp <code>images/banh-beo-nam-loc.jpg</code></small>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TRANG 3: MÓN ĂN MIỀN NAM (LƯỚI 2 HÌNH SONG SONG) -->
+    <section id="mien-nam">
+      <div class="section-header">
+        <span class="sub-tag">Trang 3 • Vùng Văn Hóa Nam Bộ</span>
+        <h2>Món Ăn Miền Nam – Sắc Màu Phóng Khoáng Sông Nước</h2>
+        <p>
+          Được thiên nhiên ưu đãi với hệ thống kênh rạch chằng chịt và đồng bằng màu mỡ, ẩm thực miền Nam mang nét hào sảng, dân dã. Món ăn nơi đây thường thiên về vị ngọt dịu, béo ngậy nước cốt dừa và không thể thiếu rổ rau đồng phong phú.
+        </p>
+      </div>
+
+      <div class="dishes-grid-2col">
+        <article class="dish-card searchable">
+          <div class="dish-img-wrap" onclick="openLightbox(this)">
+            <span class="dish-region-pill">Miền Nam</span>
+            <img src="images/banh-xeo-mien-tay.jpg" alt="Bánh Xèo Miền Tây" />
+          </div>
+          <div class="dish-body">
+            <h3>Bánh Xèo Miền Tây</h3>
+            <p>Chiếc bánh to tròn vàng ươm như vầng trăng khuyết, tiếng đổ bánh “xèo xèo” vui tai. Vỏ bánh giòn tan nhờ nước cốt dừa và bột nghệ, ôm trọn nhân đầy ắp tôm đất, thịt ba chỉ, củ hủ dừa ngọt mát, cuốn lá cách, cải xanh chấm nước mắm chua ngọt.</p>
+            <small class="img-source">Nguồn ảnh: Tư liệu Nhóm Ba Đôi Thông (12B7) — tệp <code>images/banh-xeo-mien-tay.jpg</code></small>
+          </div>
+        </article>
+
+        <article class="dish-card searchable">
+          <div class="dish-img-wrap" onclick="openLightbox(this)">
+            <span class="dish-region-pill">Miền Nam</span>
+            <img src="images/com-tam-sai-gon.jpg" alt="Cơm Tấm Sài Gòn" />
+          </div>
+          <div class="dish-body">
+            <h3>Cơm Tấm Sài Gòn</h3>
+            <p>Nét hào sảng phương Nam hội tụ trong đĩa cơm hạt tấm vỡ dẻo thơm kết hợp cùng sườn nướng mật ong thơm lừng, bì thính, chả trứng hấp và chén nước mắm chua ngọt kẹo sánh đậm đà khó quên.</p>
+            <small class="img-source">Nguồn ảnh: Tư liệu Nhóm Ba Đôi Thông (12B7) — tệp <code>images/com-tam-sai-gon.jpg</code></small>
+          </div>
+        </article>
+
+        <article class="dish-card searchable">
+          <div class="dish-img-wrap" onclick="openLightbox(this)">
+            <span class="dish-region-pill">Miền Nam</span>
+            <img src="images/hu-tieu-nam-vang.jpg" alt="Hủ Tiếu Nam Vang" />
+          </div>
+          <div class="dish-body">
+            <h3>Hủ Tiếu Nam Vang</h3>
+            <p>Sự giao thoa văn hóa độc đáo tạo nên tô hủ tiếu trứ danh Sài Gòn. Nước lèo ninh từ xương heo, mực khô và tôm khô ngọt sâu tự nhiên, ăn cùng sợi hủ tiếu dai ngon, thịt bằm, tôm tươi, gan heo, trứng cút và tóp mỡ giòn rụm.</p>
+            <small class="img-source">Nguồn ảnh: Tư liệu Nhóm Ba Đôi Thông (12B7) — tệp <code>images/hu-tieu-nam-vang.jpg</code></small>
+          </div>
+        </article>
+
+        <article class="dish-card searchable">
+          <div class="dish-img-wrap" onclick="openLightbox(this)">
+            <span class="dish-region-pill">Miền Nam</span>
+            <img src="images/ca-loc-nuong-trui.jpg" alt="Cá Lóc Nướng Trui" />
+          </div>
+          <div class="dish-body">
+            <h3>Cá Lóc Nướng Trui</h3>
+            <p>Món ngon mộc mạc gói trọn hồn quê Nam Bộ. Cá lóc đồng tươi sống được xiên que tre, cắm xuống đất và phủ rơm khô đốt chín tự nhiên, giữ nguyên lớp thịt trắng ngần, ngọt lịm, cuốn bánh tráng rau sống chấm mắm nêm hoặc muối ớt xanh.</p>
+            <small class="img-source">Nguồn ảnh: Tư liệu Nhóm Ba Đôi Thông (12B7) — tệp <code>images/ca-loc-nuong-trui.jpg</code></small>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TRANG 5: CHẤT RIÊNG CỦA TỪNG MÓN -->
+    <section id="chat-rieng">
+      <div class="section-header">
+        <span class="sub-tag">Trang 5 • Câu Chuyện Văn Hóa</span>
+        <h2>Chất Riêng Của Từng Món</h2>
+        <p>Đằng sau mỗi hương vị là một câu chuyện văn hóa và nghệ thuật chế biến độc bản – nơi nguyên liệu tươi sạch chạm tới cảm xúc thực khách nhờ sự cân bằng âm dương, ngũ hành.</p>
+      </div>
+
+      <div class="essence-box">
+        <div class="essence-grid">
+          <div class="essence-item">
+            <h4>1. Phở – Tinh hoa từ sự kiên nhẫn</h4>
+            <p>Linh hồn của phở nằm ở nồi nước dùng trong vắt, ngọt thanh từ xương ống hầm nhiều giờ cùng thảo quả, quế, hồi hòa quyện bánh phở mềm mại, thịt bò tái ngọt và hành lá.</p>
+          </div>
+          <div class="essence-item">
+            <h4>2. Bánh mì – Giao thoa Đông Tây đầy ngẫu hứng</h4>
+            <p>Từ chiếc bánh mì baguette của Pháp, người Việt thổi hồn vào bằng pate béo ngậy, chả lụa, thịt nguội, đồ chua giòn sần sật, rau thơm và nước sốt đậm đà trong lớp vỏ giòn rụm.</p>
+          </div>
+          <div class="essence-item">
+            <h4>3. Bún bò Huế – Bản sắc cung đình và dân dã</h4>
+            <p>Mang nét nồng nàn, mạnh mẽ của sả, mắm ruốc, vị cay xé lưỡi của ớt chưng cùng sợi bún to tròn đặc trưng khác hẳn vị thanh nhẹ miền Bắc.</p>
+          </div>
+          <div class="essence-item">
+            <h4>4. Cơm tấm Sài Gòn – Nét hào sảng phương Nam</h4>
+            <p>Hạt gạo tấm vỡ tưởng chừng bình dị kết hợp hoàn hảo cùng sườn nướng mật ong thơm lừng, bì thính, chả trứng hấp và chén nước mắm chua ngọt kẹo sánh.</p>
+          </div>
+        </div>
+
+        <div class="spice-secret">
+          <strong>🔑 Bí quyết nằm ở “Gia vị và Nước chấm”:</strong> Người Việt không ăn gia vị đơn lẻ mà luôn biết cách phối trộn. Từ chén nước mắm gừng ấm nồng, mắm nêm đậm đà đến muối tiêu chanh thanh mát, mỗi loại nước chấm đều đóng vai trò “chìa khóa” mở ra trọn vẹn vị ngon của từng món ăn.
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANG 6: LA BÀN QUÁN NGON BA MIỀN -->
+    <section id="quan-ngon">
+      <div class="section-header">
+        <span class="sub-tag">Trang 6 • Bản Đồ Địa Chỉ Gợi Ý</span>
+        <h2>La Bàn Quán Ngon Ba Miền</h2>
+        <p>Những tọa độ ẩm thực lâu đời lưu giữ hương vị nguyên bản dọc theo hành trình khám phá Bắc – Trung – Nam.</p>
+      </div>
+
+      <div class="places-grid">
+        <div class="place-col">
+          <h3>📍 Khu vực Miền Bắc (Hà Nội)</h3>
+          <div class="place-card searchable">
+            <strong>Phở Thìn Bờ Hồ</strong>
+            <span class="place-addr">61 Đinh Tiên Hoàng, Quận Hoàn Kiếm</span>
+            <p>Quán phở gia truyền hơn 60 năm tuổi, giữ nguyên hương vị nước dùng thanh nhẹ, trong vắt và thịt bò tái đập mềm ngọt.</p>
+          </div>
+          <div class="place-card searchable">
+            <strong>Bún Chả Hàng Quạt</strong>
+            <span class="place-addr">Ngõ 74 Hàng Quạt, Quận Hoàn Kiếm</span>
+            <p>Nằm sâu trong con ngõ nhỏ nhưng luôn tấp nập thực khách nhờ bí quyết tẩm ướp thịt nướng than hoa thơm nức và nem cua bể giòn rụm.</p>
+          </div>
+          <div class="place-card searchable">
+            <strong>Cốm Vòng Bà Cận</strong>
+            <span class="place-addr">19 Ngõ 85 Xuân Thủy, Quận Cầu Giấy</span>
+            <p>Địa chỉ lưu giữ nghề làm cốm thủ công truyền thống với hạt cốm dẻo thơm, gói trong lá sen tươi.</p>
+          </div>
+        </div>
+
+        <div class="place-col">
+          <h3>📍 Khu vực Miền Trung (Huế &amp; Đà Nẵng)</h3>
+          <div class="place-card searchable">
+            <strong>Bún Bò O Phượng</strong>
+            <span class="place-addr">24 Nguyễn Khuyến, TP. Huế</span>
+            <p>Nổi tiếng với nồi nước dùng thanh ngọt tự nhiên, thơm dịu mùi ruốc sả và viên chả cua tự quết dai ngon sần sật.</p>
+          </div>
+          <div class="place-card searchable">
+            <strong>Mì Quảng Bà Mua</strong>
+            <span class="place-addr">95A Nguyễn Tri Phương, Đà Nẵng</span>
+            <p>Không gian đậm chất Quảng, phục vụ đa dạng các loại mì Quảng gà ta, tôm thịt, cá lóc cùng rau sống tươi xanh.</p>
+          </div>
+          <div class="place-card searchable">
+            <strong>Bánh Bèo Nậm Lọc Bà Đỏ</strong>
+            <span class="place-addr">8 Nguyễn Bỉnh Khiêm, TP. Huế</span>
+            <p>Quán bánh truyền thống lâu đời với phần nhân tôm chấy đậm vị và nước mắm ngọt pha vừa vặn.</p>
+          </div>
+        </div>
+
+        <div class="place-col">
+          <h3>📍 Khu vực Miền Nam (TP.HCM &amp; Cần Thơ)</h3>
+          <div class="place-card searchable">
+            <strong>Hủ Tiếu Nam Vang Hồng Phát</strong>
+            <span class="place-addr">389-391 Võ Văn Tần, Quận 3, TP.HCM</span>
+            <p>Thương hiệu vang bóng một thời với công thức nước lèo trong veo, ngọt thanh cùng sợi hủ tiếu dai mềm không bở.</p>
+          </div>
+          <div class="place-card searchable">
+            <strong>Bánh Xèo 7 Tới</strong>
+            <span class="place-addr">45 Hoàng Quốc Việt, Quận Ninh Kiều, Cần Thơ</span>
+            <p>Nổi danh đất Tây Đô với những chiếc bánh xèo đổ chảo gang giòn rụm từ tâm ra viền, ăn kèm hơn 20 loại rau vườn.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANG 7: HÀNH TRÌNH VỊ VIỆT – BẾP NHỎ BA MIỀN -->
+    <section id="cong-thuc">
+      <div class="section-header">
+        <span class="sub-tag">Trang 7 • Thực Hành Chế Biến</span>
+        <h2>Hành Trình Vị Việt – Bếp Nhỏ Ba Miền</h2>
+        <p>Tự tay vào bếp tái hiện hai công thức chuẩn vị truyền thống ngay tại gian bếp gia đình.</p>
+      </div>
+
+      <div class="recipe-grid">
+        <div class="recipe-card">
+          <h3>1. Công thức Miền Bắc: Bún Chả Hà Nội Chuẩn Vị</h3>
+          <div class="ingredients">
+            <strong>Nguyên liệu:</strong> 500g thịt ba chỉ, 500g thịt nạc vai xay, 3 củ hành khô, 1 củ tỏi, 1 quả đu đủ xanh nhỏ, 1 củ cà rốt, bún tươi, rau sống, nước mắm ngon, đường, giấm, hạt tiêu, nước hàng.
+          </div>
+          <ol>
+            <li><strong>Bước 1 (Ướp thịt):</strong> Ba chỉ thái miếng vừa ăn, nạc vai xay nặn viên dẹt. Ướp cả hai với hành tỏi băm, 2 thìa nước mắm, 1 thìa đường, 1 thìa nước hàng và hạt tiêu trong 1 tiếng.</li>
+            <li><strong>Bước 2 (Nướng thịt):</strong> Xếp thịt lên vỉ và nướng trên bếp than hoa ở lửa vừa, lật đều tay đến khi thịt chín vàng, xém cạnh và tỏa mùi thơm.</li>
+            <li><strong>Bước 3 (Pha nước chấm):</strong> Đu đủ và cà rốt gọt vỏ, tỉa hoa thái lát mỏng, bóp nhẹ với chút muối rồi rửa sạch. Pha nước chấm theo tỷ lệ <strong>1 nước mắm : 1 đường : 1 giấm : 4 nước lọc</strong>, đun ấm rồi thả đu đủ, cà rốt vào dùng kèm thịt nướng và bún.</li>
+          </ol>
+        </div>
+
+        <div class="recipe-card">
+          <h3>2. Công thức Miền Trung: Mì Quảng Tôm Thịt Đậm Đà</h3>
+          <div class="ingredients">
+            <strong>Nguyên liệu:</strong> 500g sợi mì Quảng, 300g thịt ba chỉ, 300g tôm tươi, 10 quả trứng cút luộc bóc vỏ, 1 nắm củ nén (hành tăm), 2 thìa dầu điều, bột nghệ, đậu phộng rang giã dập, bánh tráng mè nướng, rau sống.
+          </div>
+          <ol>
+            <li><strong>Bước 1 (Sơ chế &amp; Ướp):</strong> Thịt ba chỉ thái miếng mỏng, tôm cắt đầu bóc vỏ. Ướp tôm thịt với củ nén giã dập, 2 thìa nước mắm, 1 thìa bột nghệ, 1 thìa đường và hạt tiêu trong 30 phút.</li>
+            <li><strong>Bước 2 (Nấu nước nhân):</strong> Phi thơm phần củ nén còn lại với dầu điều, trút tôm thịt vào đảo săn trên lửa lớn. Đổ khoảng 500ml nước dùng gà hoặc nước lọc, cho trứng cút vào rim lửa nhỏ đến khi nước sánh đậm đà.</li>
+            <li><strong>Bước 3 (Trình bày):</strong> Xếp rau sống xuống đáy tô, đặt sợi mì Quảng lên trên, chan nước nhân xâm xắp mặt mì rồi rắc đậu phộng rang, hành lá và ăn kèm bánh tráng mè nướng.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANG 8: THƯ VIỆN VÀ LIÊN HỆ – KẾT NỐI ĐAM MÊ (ĐÓNG GÓP Ý KIẾN) -->
+    <section id="dong-gop">
+      <div class="section-header">
+        <span class="sub-tag">Trang 8 • Kết Nối Đam Mê</span>
+        <h2>Thư Viện Khoảnh Khắc Việt &amp; Góc Đóng Góp Ý Kiến</h2>
+        <p>Mỗi vùng quê đều có một món ngon bí truyền. Hãy chia sẻ câu chuyện, cảm nhận hoặc công thức ẩm thực địa phương của bạn cùng chúng tôi!</p>
+      </div>
+
+      <div class="gallery-feedback-grid">
+        <div class="gallery-box">
+          <h3>📸 Thư viện Khoảnh Khắc Việt (Gallery)</h3>
+          <p style="font-size: 0.91rem; color: var(--text-muted); margin-bottom: 10px;">
+            <strong>Góc nhìn cận cảnh (Food Photography):</strong> Bộ sưu tập hình ảnh sắc nét tôn vinh màu sắc rực rỡ và kết cấu tinh tế của từng món ăn đặc sản.<br />
+            <strong>Nhịp sống ẩm thực:</strong> Những khoảnh khắc họp chợ sớm vùng cao, gánh hàng rong phố cổ và không khí quây quần bên mâm cơm gia đình Việt.
+          </p>
+
+          <div class="gallery-thumbs">
+            <img src="17581.jpg" alt="Logo Ẩm thực Việt Nam - Nhóm Ba Đôi Thông" onclick="openLightbox(this)" />
+            <img src="17318.jpg" alt="Sắc đỏ vàng Việt Nam" onclick="openLightbox(this)" />
+            <img src="images/pho-bo-ha-noi.jpg" alt="Phở Bò Hà Nội" onclick="openLightbox(this)" />
+            <img src="images/bun-bo-hue.jpg" alt="Bún Bò Huế" onclick="openLightbox(this)" />
+            <img src="images/banh-xeo-mien-tay.jpg" alt="Bánh Xèo Miền Tây" onclick="openLightbox(this)" />
+            <img src="images/com-tam-sai-gon.jpg" alt="Cơm Tấm Sài Gòn" onclick="openLightbox(this)" />
+          </div>
+
+          <p style="font-size: 0.89rem; color: var(--text-dark); background: var(--gold-light); padding: 10px 12px; border-radius: 8px;">
+            <strong>Câu chuyện dự án:</strong> Website được xây dựng với mong muốn trở thành cuốn cẩm nang số gần gũi, giúp thế hệ trẻ và bạn bè quốc tế hiểu sâu hơn về giá trị văn hóa ẩn sau mỗi món ăn Việt Nam.
+          </p>
+        </div>
+
+        <!-- BIỂU MẪU ĐÓNG GÓP Ý KIẾN CHO TẤT CẢ MỌI NGƯỜI -->
+        <div class="feedback-box">
+          <h3>💌 Góc Đóng Góp Ý Kiến &amp; Chia Sẻ</h3>
+          <form id="feedbackForm" onsubmit="submitFeedback(event)">
+            <div class="form-group">
+              <label for="fullName">Họ và tên của bạn *</label>
+              <input type="text" id="fullName" required placeholder="Nhập họ và tên..." />
+            </div>
+            <div class="form-group">
+              <label for="email">Địa chỉ Email *</label>
+              <input type="email" id="email" required placeholder="example@gmail.com" />
+            </div>
+            <div class="form-group">
+              <label for="province">Tỉnh / Thành phố của bạn *</label>
+              <input type="text" id="province" required placeholder="Ví dụ: Quảng Ngãi, Hà Nội, Huế, TP.HCM..." />
+            </div>
+            <div class="form-group">
+              <label for="topic">Chủ đề đóng góp</label>
+              <select id="topic">
+                <option value="Góp ý giao diện & nội dung">Góp ý giao diện &amp; nội dung website</option>
+                <option value="Giới thiệu quán ngon địa phương">Giới thiệu quán ngon địa phương</option>
+                <option value="Gửi công thức nấu ăn">Gửi công thức nấu ăn gia truyền</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Nội dung chia sẻ *</label>
+              <textarea id="message" rows="3" required placeholder="Viết lời nhận xét, giới thiệu đặc sản quê hương hoặc công thức của bạn..."></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Gửi câu chuyện của bạn</button>
+          </form>
+
+          <div class="comment-list" id="commentList">
+            <div class="comment-item">
+              <strong>Minh Anh (Hà Nội)</strong> • <em>Góp ý giao diện &amp; nội dung</em><br />
+              Trang web màu đỏ vàng rất nổi bật, phần giới thiệu 12 món ăn 3 miền gọn gàng và dễ theo dõi!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- TRANG CUỐI: THÔNG TIN NHÓM BA ĐÔI THÔNG – LỚP 12B7 – TRƯỜNG TRẦN HƯNG ĐẠO -->
+  <footer id="nhom-thuc-hien">
+    <div class="footer-inner">
+      <div>
+        <span class="team-badge">Sản phẩm dự thi giữa kỳ môn Tin học</span>
+        <h2>Nhóm Ba Đôi Thông</h2>
+        <p><strong>Đơn vị lớp:</strong> Lớp 12B7</p>
+        <p><strong>Trường:</strong> Trường THPT Trần Hưng Đạo</p>
+        <p><strong>Đề tài:</strong> Website Quảng Bá Ẩm Thực Văn Hóa Ba Miền Việt Nam</p>
+      </div>
+
+      <div class="footer-sources">
+        <strong>📌 Chú thích nguồn tư liệu &amp; bản quyền:</strong><br />
+        • Logo <em>“Ẩm thực Việt Nam – Tinh hoa ẩm thực Việt”</em> &amp; hình nền sắc đỏ – vàng chim Lạc: Tư liệu thiết kế của Nhóm Ba Đôi Thông.<br />
+        • Video mở đầu <em>“Bản Sắc Hương Vị Việt”</em>: Biên tập bởi Nhóm Ba Đôi Thông – 12B7.<br />
+        • Hình ảnh 12 món ăn 3 miền: Lưu tại thư mục <code>images/</code> với chú thích nguồn dưới từng món.
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 Nhóm Ba Đôi Thông – Lớp 12B7 – Trường THPT Trần Hưng Đạo. Chúc thầy cô và các bạn có trải nghiệm ẩm thực Việt thật trọn vẹn!
+    </div>
+  </footer>
+
+  <!-- NÚT QUAY VỀ ĐẦU TRANG -->
+  <button id="backToTop" title="Quay về đầu trang" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
+
+  <!-- HỘP XEM ẢNH PHÓNG TO (LIGHTBOX) -->
+  <div class="lightbox" id="lightbox" onclick="this.style.display='none'">
+    <div>
+      <img id="lightboxImg" src="" alt="Xem chi tiết món ăn" />
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <script>
+    // Hiển thị nút quay về đầu trang khi cuộn xuống
+    window.addEventListener("scroll", function () {
+      const btn = document.getElementById("backToTop");
+      btn.style.display = window.scrollY > 350 ? "flex" : "none";
+    });
+
+    // Tìm kiếm món ăn hoặc địa danh trực tiếp trên trang
+    function filterContent() {
+      const keyword = document.getElementById("searchInput").value.toLowerCase().trim();
+      const items = document.querySelectorAll(".searchable");
+      items.forEach((item) => {
+        const text = item.innerText.toLowerCase();
+        item.style.display = text.includes(keyword) ? "" : "none";
+      });
+    }
+
+    // Phóng to hình ảnh khi bấm vào
+    function openLightbox(wrapper) {
+      const img = wrapper.tagName === "IMG" ? wrapper : wrapper.querySelector("img");
+      document.getElementById("lightboxImg").src = img.src;
+      document.getElementById("lightboxCaption").textContent = img.alt;
+      document.getElementById("lightbox").style.display = "flex";
+    }
+
+    // Xử lý gửi đóng góp ý kiến & lưu vào trình duyệt (localStorage)
+    function renderComments() {
+      const saved = JSON.parse(localStorage.getItem("baDoiThongFeedback") || "[]");
+      const list = document.getElementById("commentList");
+      saved.forEach((entry) => {
+        const div = document.createElement("div");
+        div.className = "comment-item";
+        div.innerHTML = `<strong>${entry.name} (${entry.province})</strong> • <em>${entry.topic}</em><br />${entry.message}`;
+        list.prepend(div);
+      });
+    }
+
+    function submitFeedback(event) {
+      event.preventDefault();
+      const name = document.getElementById("fullName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const province = document.getElementById("province").value.trim();
+      const topic = document.getElementById("topic").value;
+      const message = document.
